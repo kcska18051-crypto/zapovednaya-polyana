@@ -1,9 +1,11 @@
 import { links, slides } from "./data.js";
 import { setupNavigation, setLink } from "./navigation.js";
+import { setupCta } from "./cta.js";
 const $ = (selector) => document.querySelector(selector);
 const hero = $(".hero"),
   track = $(".track");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const animateCta = setupCta($(".cta"), reduced);
 let current = -1,
   request = 0;
 const pictures = slides.map((slide, i) => {
@@ -71,6 +73,7 @@ async function select(i) {
     if (current === i)
       pictures.forEach(({ picture }) => picture.classList.remove("previous"));
   };
+  animateCta(current === -1 ? 480 : 120);
   current = i;
   pictures.forEach(({ picture }, j) =>
     picture.classList.toggle("active", i === j),
