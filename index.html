@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Заповедная поляна — уход за кожей</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="src/style.css" />
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+      <symbol id="out" viewBox="0 0 24 24">
+        <path d="M5 19L19 5M6 5H19V18" />
+      </symbol>
+    </svg>
+    <main
+      class="hero"
+      aria-label="Серии косметики"
+      aria-roledescription="Карусель"
+    >
+      <div class="photos" aria-hidden="true"></div>
+      <header class="glass">
+        <button class="mobile" data-panel="menu" aria-label="Открыть меню">
+          <svg viewBox="0 0 24 24"><path d="M2 7H22M2 16H22" /></svg>
+        </button>
+        <nav class="desktop">
+          <button data-panel="catalog">
+            <svg viewBox="0 0 24 24">
+              <rect x="2.5" y="2.5" width="8" height="8" rx="2" />
+              <rect x="13.5" y="2.5" width="8" height="8" rx="2" />
+              <rect x="2.5" y="13.5" width="8" height="8" rx="2" />
+              <rect x="13.5" y="13.5" width="8" height="8" rx="2" /></svg
+            >Каталог</button
+          ><a data-link="about">О бренде</a><a data-link="blog">Блог</a>
+        </nav>
+        <a href="./" class="logo"
+          ><img src="assets/logo-preview.png" alt="Заповедная поляна"
+        /></a>
+        <div class="right">
+          <a class="desktop" href="tel:+79255132406">+7 925 513-24-06</a
+          ><button data-panel="search" aria-label="Поиск">
+            <svg viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="7.5" />
+              <path d="M15.5 15.5L22 22" /></svg
+            ><span class="desktop">Поиск</span>
+          </button>
+        </div>
+      </header>
+      <section class="copy">
+        <div aria-live="polite" aria-atomic="true">
+          <h1></h1>
+          <p></p>
+        </div>
+        <a class="cta"
+          >Смотреть серию<span
+            ><svg viewBox="0 0 24 24">
+              <path d="M3 12H21M14 5L21 12L14 19" /></svg></span
+        ></a>
+      </section>
+      <footer>
+        <div class="glass switch" role="group" aria-label="Выберите серию">
+          <div class="track"><span class="pill"></span></div>
+        </div>
+        <div class="glass shops">
+          <span class="desktop">Купить на</span
+          ><a data-store="wb"
+            >Wildberries<svg><use href="#out" /></svg></a
+          ><a data-store="ozon"
+            >Ozon<svg><use href="#out" /></svg
+          ></a>
+        </div>
+      </footer>
+    </main>
+    <dialog aria-labelledby="heading">
+      <form method="dialog">
+        <h2 id="heading"></h2>
+        <button aria-label="Закрыть">
+          <svg viewBox="0 0 24 24"><path d="M4 4L20 20M4 20L20 4" /></svg>
+        </button>
+      </form>
+      <nav hidden>
+        <button data-panel="catalog">Каталог</button
+        ><a data-link="about">О бренде</a><a data-link="blog">Блог</a
+        ><a href="tel:+79255132406">+7 925 513-24-06</a>
+      </nav>
+      <input
+        hidden
+        type="search"
+        aria-label="Поиск по сериям"
+        placeholder="Название серии или средства"
+      />
+      <div class="results"></div>
+    </dialog>
+    <div class="hint" role="status" hidden></div>
+  </body>
+</html>
