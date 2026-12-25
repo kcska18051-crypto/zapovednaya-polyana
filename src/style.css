@@ -1,13 +1,26 @@
 @font-face {
-  font-family: Inter;
-  src: url(../fonts/inter-latin-wght-normal.woff2);
+  font-family: Onest;
+  src: url(../fonts/onest-latin-wght-normal.woff2);
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
-  font-family: Inter;
-  src: url(../fonts/inter-cyrillic-wght-normal.woff2);
+  font-family: Onest;
+  src: url(../fonts/onest-cyrillic-wght-normal.woff2);
   font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: Lora;
+  src: url(../fonts/lora-latin-wght-normal.woff2);
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lora;
+  src: url(../fonts/lora-cyrillic-wght-normal.woff2);
+  font-weight: 400 700;
   font-display: swap;
   unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
@@ -17,10 +30,10 @@
   --ease: cubic-bezier(0.22, 0.7, 0.25, 1);
   --glass: rgba(255, 250, 241, 0.52);
   font:
-    400 18px Inter,
+    400 18px Onest,
     sans-serif;
   color: var(--ink);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.018em;
 }
 * {
   box-sizing: border-box;
@@ -86,7 +99,7 @@ svg {
   --edge: 3.75vw;
   position: relative;
   isolation: isolate;
-  height: clamp(max(560px, 56.25vw, 45vw + 140px), 100svh, 72vw);
+  height: clamp(max(560px, 56.2vw, 45vw + 140px), 100svh, 143.5vw);
   overflow: hidden;
 }
 .photos,
@@ -189,21 +202,20 @@ header nav,
 h1 {
   position: absolute;
   top: -0.59em;
-  left: -0.085em;
-  font-size: inherit;
+  left: -0.056em;
+  font-family: Lora, Georgia, serif;
+  font-size: 0.88em;
   line-height: 1;
   font-weight: 400;
-  letter-spacing: -0.059em;
+  letter-spacing: -0.045em;
   white-space: nowrap;
 }
 .copy p {
   line-height: 1.2;
   color: var(--ink);
-}
-.copy p {
   font-size: clamp(17px, 1.945vw, 42px);
   padding-top: 7vw;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
   transform: translateY(-1.5px);
 }
 .cta {
@@ -216,7 +228,8 @@ h1 {
   justify-content: space-between;
   padding: 0 0.56em 0 1.4em;
   font-size: clamp(16px, 1.25vw, 22px);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.015em;
+  font-weight: 500;
   animation: enter 0.6s var(--ease);
 }
 .cta span {
@@ -256,6 +269,7 @@ footer {
     width 0.4s var(--ease);
 }
 .track button {
+  font-weight: 450;
   position: relative;
   flex: 1 0 31%;
   gap: 0.73em;
@@ -441,10 +455,85 @@ dialog .hint {
     font-size: 16px;
   }
 }
-@media (max-width: 699px), (max-width: 900px) and (orientation: portrait) {
+/* Tablets use the wide photograph, keeping the controls in one row. */
+@media (min-width: 620px) and (max-aspect-ratio: 6/5) {
+  picture img {
+    object-position: 74% center;
+  }
+  picture[data-series="PDRN"] img {
+    object-position: 81.5% center;
+  }
+  .copy {
+    left: 4vw;
+    font-size: 9vw;
+  }
+  .copy p {
+    font-size: clamp(16px, 2.1vw, 28px);
+    max-width: 37vw;
+    padding-top: 6vw;
+  }
+  .cta {
+    margin-top: 4vw;
+    width: clamp(180px, 26vw, 220px);
+    padding-inline: 1em 0.5em;
+    font-size: clamp(14px, 2vw, 17px);
+    height: clamp(48px, 6.5vw, 56px);
+  }
+  .hero:has([data-series="PDRN"].active) .copy p {
+    max-width: 28vw;
+    text-wrap: balance;
+  }
+}
+@media (min-width: 620px) and (max-aspect-ratio: 3/4) {
+  .hero:has([data-series="PDRN"].active) .copy {
+    left: 3vw;
+  }
+  .hero:has([data-series="PDRN"].active) .copy p {
+    max-width: 24vw;
+  }
+  .hero:has([data-series="PDRN"].active) .cta {
+    width: clamp(172px, 23vw, 210px);
+    font-size: clamp(14px, 1.82vw, 16px);
+    gap: 4px;
+    padding-inline: 0.7em 0.35em;
+  }
+}
+@media (min-width: 620px) and (max-width: 739px) {
+  .hero {
+    max-height: 131vw;
+  }
+}
+@media (min-width: 620px) and (max-width: 820px) {
+  header nav {
+    display: none;
+  }
+  .mobile {
+    display: flex;
+    justify-self: start;
+  }
+  .right .desktop,
+  .right button:before {
+    display: none;
+  }
+  .right button {
+    padding: 0;
+  }
+  .track button {
+    gap: 4px;
+    padding: 0 3px;
+  }
+  .shops a + a {
+    gap: 1vw;
+  }
+  .shops {
+    width: 40vw;
+  }
+}
+@media (max-width: 619px) {
   .hero {
     --edge: max(12px, 3.077vw);
-    height: clamp(max(760px, 105vw + 480px, 140vw), 100svh, max(810px, 225vw));
+    height: clamp(max(568px, 108vw + 220px), 100svh, max(815px, 240vw));
+    min-height: calc(107vw + 412px);
   }
   picture img {
     object-position: 50% 60%;
@@ -481,7 +570,8 @@ dialog .hint {
     left: 0;
     width: 100%;
     top: -0.59em;
-    padding-right: 0.059em;
+    font-size: 0.9em;
+    padding-right: 0.045em;
   }
   .copy p {
     font-size: clamp(16px, 4.615vw, 22px);
@@ -500,7 +590,7 @@ dialog .hint {
     grid-template-columns: 100%;
     gap: 10px;
     bottom: max(18px, env(safe-area-inset-bottom));
-    font-size: 14px;
+    font-size: 15px;
   }
   .switch,
   .shops {
@@ -512,7 +602,7 @@ dialog .hint {
   }
   .track button {
     gap: 4px;
-    padding: 0 6px;
+    padding: 0 4px;
     justify-content: center;
     flex: 1 0 29%;
   }
@@ -521,7 +611,7 @@ dialog .hint {
   }
   .track img {
     display: block;
-    width: 34px;
+    width: 32px;
   }
   .shops {
     height: 54px;
@@ -550,15 +640,81 @@ dialog .hint {
     top: 16.8%;
   }
 }
-@media (min-width: 480px) and (max-width: 900px) and (orientation: portrait),
-  (min-width: 480px) and (max-width: 699px) {
+@media (min-width: 480px) and (max-width: 619px) {
+  .hero {
+    min-height: calc(109vw + 345px);
+  }
   .copy {
-    top: 15%;
+    top: 14%;
   }
   footer {
     max-width: 500px;
     margin: auto;
     font-size: 17px;
+  }
+}
+@media (max-width: 619px) and (max-height: 810px),
+  (max-width: 479px) and (min-aspect-ratio: 1/2) {
+  .hero {
+    min-height: max(calc(110vw + 296px), calc(140vw + 178px));
+  }
+  .copy {
+    top: 16%;
+    font-size: clamp(48px, 7.7svh, 16vw);
+  }
+  .copy p {
+    padding-top: 5.5svh;
+    font-size: clamp(16px, 4.4vw, 19px);
+  }
+  .cta {
+    margin-top: 14px;
+    height: 48px;
+  }
+  footer {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    gap: 7px;
+  }
+  .switch {
+    height: 56px;
+  }
+  .shops {
+    height: 50px;
+  }
+}
+@media (max-width: 619px) and (max-height: 680px) {
+  .hero {
+    min-height: max(calc(110vw + 216px), calc(140vw + 120px));
+  }
+  header {
+    top: 6px;
+    height: 48px;
+  }
+  .logo img {
+    width: 122px;
+  }
+  .copy {
+    top: max(82px, 14%);
+    font-size: 44px;
+  }
+  .copy p {
+    padding-top: 28px;
+    font-size: 16px;
+  }
+  .cta {
+    height: 44px;
+    margin-top: 8px;
+  }
+  footer {
+    bottom: max(6px, env(safe-area-inset-bottom));
+    gap: 4px;
+  }
+  .switch,
+  .shops {
+    height: 46px;
+    padding-block: 1px;
+  }
+  picture img {
+    object-position: 50% 69%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -567,11 +723,6 @@ dialog .hint {
   *:after {
     animation: none !important;
     transition: none !important;
-  }
-}
-@media (max-width: 479px) {
-  .hero {
-    height: clamp(max(760px, 105vw + 430px), 100svh, max(810px, 225vw));
   }
 }
 @media (min-width: 1100px) and (min-aspect-ratio: 17/10) {

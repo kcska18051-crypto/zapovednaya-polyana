@@ -8,9 +8,9 @@ let current = -1,
   request = 0;
 const pictures = slides.map((slide, i) => {
   const picture = document.createElement("picture");
+  picture.dataset.series = slide.id;
   const source = document.createElement("source");
-  source.media =
-    "(max-width:699px), (max-width:900px) and (orientation:portrait)";
+  source.media = "(max-width:619px)";
   const img = new Image();
   img.alt = "";
   img.fetchPriority = i ? "low" : "high";
