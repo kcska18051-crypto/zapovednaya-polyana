@@ -1,26 +1,13 @@
 @font-face {
-  font-family: Onest;
-  src: url(../fonts/onest-latin-wght-normal.woff2);
-  font-weight: 100 900;
+  font-family: Manrope;
+  src: url(../fonts/manrope-latin-wght-normal.woff2);
+  font-weight: 200 800;
   font-display: swap;
 }
 @font-face {
-  font-family: Onest;
-  src: url(../fonts/onest-cyrillic-wght-normal.woff2);
-  font-weight: 100 900;
-  font-display: swap;
-  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: Lora;
-  src: url(../fonts/lora-latin-wght-normal.woff2);
-  font-weight: 400 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: Lora;
-  src: url(../fonts/lora-cyrillic-wght-normal.woff2);
-  font-weight: 400 700;
+  font-family: Manrope;
+  src: url(../fonts/manrope-cyrillic-wght-normal.woff2);
+  font-weight: 200 800;
   font-display: swap;
   unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
@@ -30,7 +17,7 @@
   --ease: cubic-bezier(0.22, 0.7, 0.25, 1);
   --glass: rgba(255, 250, 241, 0.52);
   font:
-    400 18px Onest,
+    500 18px Manrope,
     sans-serif;
   color: var(--ink);
   letter-spacing: -0.018em;
@@ -203,11 +190,10 @@ h1 {
   position: absolute;
   top: -0.59em;
   left: -0.056em;
-  font-family: Lora, Georgia, serif;
-  font-size: 0.88em;
+  font-size: 0.96em;
   line-height: 1;
   font-weight: 400;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
   white-space: nowrap;
 }
 .copy p {
@@ -570,7 +556,6 @@ dialog .hint {
     left: 0;
     width: 100%;
     top: -0.59em;
-    font-size: 0.9em;
     padding-right: 0.045em;
   }
   .copy p {
